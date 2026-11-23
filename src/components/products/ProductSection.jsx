@@ -1,23 +1,34 @@
-import ReviewCard from "./ReviewCard";
+import ProductCard from "./ProductCard";
 
-function ReviewSection() {
+function ProductSection() {
   return (
-    <section id="reviews">
-      <h2 className="section-title">What students say</h2>
-      <div className="review-row">
-        <ReviewCard
-          name="Sara A."
-          stars={5}
-          comment="Best brownies on campus. I ordered twice in one week!"
+    <section id="shop">
+      <h2 className="section-title">Fresh from the oven</h2>
+      <div className="card-row">
+        <ProductCard
+          name="Chocolate Brownies"
+          description="Box of 12, fudgy and warm"
+          price={450}
+          badgeText="Bestseller"
+          badgeColor="gold"
         />
-        <ReviewCard
-          name="Hira M."
-          stars={5}
-          comment="The nankhatai tasted just like my grandmother's."
+        <ProductCard
+          name="Nankhatai Box"
+          description="Box of 12, cardamom flavour"
+          price={350}
+          badgeText="New"
+          badgeColor="green"
+        />
+        <ProductCard
+          name="Cinnamon Rolls"
+          description="Box of 4, with cream cheese"
+          price={500}
+          badgeText="Bestseller"
+          badgeColor="gold"
         />
       </div>
     </section>
   );
 }
 
-export default ReviewSection;
+export default ProductSection;
