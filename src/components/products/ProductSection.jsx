@@ -1,18 +1,23 @@
-import BrownieCard from "./BrownieCard";
-import NankhataiCard from "./NankhataiCard";
-import RollCard from "./RollCard";
+import ReviewCard from "./ReviewCard";
 
-function ProductSection() {
+function ReviewSection() {
   return (
-    <section id="shop">
-      <h2 className="section-title">Fresh from the oven</h2>
-      <div className="card-row">
-        <BrownieCard />
-        <NankhataiCard />
-        <RollCard />
+    <section id="reviews">
+      <h2 className="section-title">What students say</h2>
+      <div className="review-row">
+        <ReviewCard
+          name="Sara A."
+          stars={5}
+          comment="Best brownies on campus. I ordered twice in one week!"
+        />
+        <ReviewCard
+          name="Hira M."
+          stars={5}
+          comment="The nankhatai tasted just like my grandmother's."
+        />
       </div>
     </section>
   );
 }
 
-export default ProductSection;
+export default ReviewSection;

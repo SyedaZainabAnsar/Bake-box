@@ -1,20 +1,18 @@
 import Avatar from "./Avatar";
 import Rating from "./Rating";
 
-function SaraReview() {
+function ReviewCard({ name, stars, comment }) {
   return (
     <div className="review-card">
       <Avatar />
       <div className="review-body">
         <p className="review-name">
-          Sara A. <Rating />
+          {name} <Rating stars={stars} />
         </p>
-        <p className="review-text">
-          Best brownies on campus. I ordered twice in one week!
-        </p>
+        <p className="review-text">{comment}</p>
       </div>
     </div>
   );
 }
 
-export default SaraReview;
+export default ReviewCard;

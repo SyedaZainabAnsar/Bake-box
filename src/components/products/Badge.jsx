@@ -1,5 +1,5 @@
-function Badge() {
-  return <span className="badge badge-gold">Bestseller</span>;
+function Badge({ text, color }) {
+  return <span className={`badge badge-${color}`}>{text}</span>;
 }
 
 export default Badge;
