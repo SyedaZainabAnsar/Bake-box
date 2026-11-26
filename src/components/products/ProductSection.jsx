@@ -8,9 +8,11 @@ function ProductSection() {
       {/* keep your existing heading and wrapper element here */}
       {products.map((product) => (
         <ProductCard
-          key={Math.random()}
+          key={product.id}
           name={product.name}
           price={product.price}
+          inStock={product.inStock}
+          left={product.left}
         />
       ))}
     </section>
