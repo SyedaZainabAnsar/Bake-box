@@ -1,32 +1,18 @@
 import ProductCard from "./ProductCard";
+import { products } from "../../data/products.js";
+
 
 function ProductSection() {
   return (
-    <section id="shop">
-      <h2 className="section-title">Fresh from the oven</h2>
-      <div className="card-row">
+    <section>
+      {/* keep your existing heading and wrapper element here */}
+      {products.map((product) => (
         <ProductCard
-          name="Chocolate Brownies"
-          description="Box of 12, fudgy and warm"
-          price={450}
-          badgeText="Bestseller"
-          badgeColor="gold"
+          key={Math.random()}
+          name={product.name}
+          price={product.price}
         />
-        <ProductCard
-          name="Nankhatai Box"
-          description="Box of 12, cardamom flavour"
-          price={350}
-          badgeText="New"
-          badgeColor="green"
-        />
-        <ProductCard
-          name="Cinnamon Rolls"
-          description="Box of 4, with cream cheese"
-          price={500}
-          badgeText="Bestseller"
-          badgeColor="gold"
-        />
-      </div>
+      ))}
     </section>
   );
 }
