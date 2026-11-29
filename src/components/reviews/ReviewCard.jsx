@@ -1,13 +1,14 @@
+
 import Avatar from "./Avatar";
 import Rating from "./Rating";
 
-function ReviewCard({ name, stars, comment }) {
+function ReviewCard({ name, rating, comment }) {
   return (
     <div className="review-card">
       <Avatar />
       <div className="review-body">
         <p className="review-name">
-          {name} <Rating stars={stars} />
+          {name} <Rating stars={rating} />
         </p>
         <p className="review-text">{comment}</p>
       </div>

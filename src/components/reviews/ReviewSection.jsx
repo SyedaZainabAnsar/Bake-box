@@ -1,22 +1,36 @@
+import { reviews } from "../../data/reviews";
 import ReviewCard from "./ReviewCard";
 
 function ReviewSection() {
+  let total = 0;
+
+  for (let i = 0; i < reviews.length; i++) {
+    total = total + reviews[i].rating;
+  }
+
+  let average = total / reviews.length;
+
   return (
-    <section id="reviews">
-      <h2 className="section-title">What students say</h2>
-      <div className="review-row">
-        <ReviewCard
-          name="Sara A."
-          stars={5}
-          comment="Best brownies on campus. I ordered twice in one week!"
-        />
-        <ReviewCard
-          name="Hira M."
-          stars={5}
-          comment="The nankhatai tasted just like my grandmother's."
-        />
-      </div>
-    </section>
+    <div>
+      <h2>Customer Reviews</h2>
+
+      {reviews.length === 0 ? (
+        <p>No reviews yet. Be the first!</p>
+      ) : (
+        <>
+          <p>Average rating: {average.toFixed(1)}</p>
+
+          {reviews.map((review) => (
+            <ReviewCard
+              key={review.id}
+              name={review.name}
+              rating={review.rating}
+              comment={review.comment}
+            />
+          ))}
+        </>
+      )}
+    </div>
   );
 }
 
