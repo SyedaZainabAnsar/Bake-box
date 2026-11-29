@@ -3,6 +3,7 @@ import ProductSection from "./components/products/ProductSection";
 import ReviewSection from "./components/reviews/ReviewSection";
 import OrderInfo from "./components/order/OrderInfo";
 import Footer from "./components/footer/Footer";
+import CartSummary from "./components/order/CartSummary.jsx";
 
 function App() {
   return (
@@ -12,6 +13,8 @@ function App() {
       <ReviewSection />
       <OrderInfo />
       <Footer />
+      <CartSummary />
+
     </div>
   );
 }
