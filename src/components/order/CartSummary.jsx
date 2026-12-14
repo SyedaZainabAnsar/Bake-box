@@ -1,14 +1,11 @@
-// src/components/order/CartSummary.jsx
-import { cart } from "../../data/cart.js";
 
-function CartSummary() {
-  // Add up every line total (price * qty) with a for loop
+function CartSummary({ cart }) {
   let subtotal = 0;
+
   for (let i = 0; i < cart.length; i++) {
-    subtotal = subtotal + cart[i].price * cart[i].qty;
+    subtotal = subtotal + cart[i].price * cart[i].quantity;
   }
 
-  // Ternary: free delivery from Rs 3000, otherwise Rs 100
   const delivery = subtotal >= 3000 ? 0 : 100;
   const total = subtotal + delivery;
 
@@ -23,9 +20,10 @@ function CartSummary() {
           {cart.map((item) => (
             <div className="cart-row" key={item.id}>
               <span>
-                {item.name} × {item.qty}
+                {item.name} × {item.quantity}
               </span>
-              <span>Rs {item.price * item.qty}</span>
+
+              <span>Rs {item.price * item.quantity}</span>
             </div>
           ))}
 
@@ -36,7 +34,9 @@ function CartSummary() {
 
           <div className="cart-row">
             <span>Delivery</span>
-            <span>{delivery === 0 ? "Free" : "Rs " + delivery}</span>
+            <span>
+              {delivery === 0 ? "Free" : "Rs " + delivery}
+            </span>
           </div>
 
           <div className="cart-row cart-total">

@@ -1,11 +1,9 @@
+
 import ProductCard from "./ProductCard";
-import { products } from "../../data/products.js";
 
-
-function ProductSection() {
+function ProductSection({ products, addToCart }) {
   return (
     <section>
-      {/* keep your existing heading and wrapper element here */}
       {products.map((product) => (
         <ProductCard
           key={product.id}
@@ -13,6 +11,8 @@ function ProductSection() {
           price={product.price}
           inStock={product.inStock}
           left={product.left}
+          addToCart={addToCart}
+          product={product}
         />
       ))}
     </section>
